@@ -1,3 +1,6 @@
+import { name, pageMeta } from "../../lib/seo";
+export const metadata = pageMeta("/projects", "AI and Analytics Projects | " + name,
+  "Case studies in LLM evaluation, retrieval with citations, AI workflow automation and predictive analytics by Jeevan Deep Borugadda.");
 // app/projects/page.tsx
 import Link from "next/link";
 import { getAllProjects } from "../../lib/projects";
@@ -8,7 +11,7 @@ export default function ProjectsPage() {
   return (
     <main className="mx-auto max-w-5xl px-6 py-16 text-white">
       <header className="mb-10">
-        <h1 className="text-3xl font-semibold tracking-tight">Projects</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">AI and analytics projects</h1>
         <p className="mt-3 text-white/70">
           Case studies focused on impact, delivery, and practical decision-making.
         </p>

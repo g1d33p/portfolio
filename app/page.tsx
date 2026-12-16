@@ -1,6 +1,23 @@
+import { name, origin, pageMeta } from "../lib/seo";
+import portrait from "../public/headshot.png";
+import Image from "next/image";
 import { getAllProjects } from "../lib/projects";
-// app/page.tsx
-// Home page
+
+export const metadata = pageMeta(
+  "/", name + " | AI Technical Program Manager, PMP",
+  "Dallas-based technical program manager leading AI and data projects on AWS. Explore Jeevan’s work in LLM evaluation, workflow automation and AI product delivery."
+);
+
+const profile = {
+  "@context": "https://schema.org", "@type": "ProfilePage", url: origin + "/",
+  mainEntity: {
+    "@type": "Person", name, alternateName: "Jeevan Deep", url: origin + "/",
+    image: origin + "/headshot.png", jobTitle: "Technical Program Manager",
+    alumniOf: { "@type": "CollegeOrUniversity", name: "University of North Texas" },
+    sameAs: ["https://www.linkedin.com/in/jeevandeepb/", "https://github.com/g1d33p"],
+    knowsAbout: ["AI program management", "LLM evaluation", "Business analytics", "AWS"]
+  }
+};
 
 export default function HomePage() {
   const projects = getAllProjects();
@@ -8,34 +25,22 @@ export default function HomePage() {
   const spotlight = projects.find(p => p.spotlight);
   const others = projects.filter(p => !p.flagship && !p.spotlight);
   return (
-    <main className="min-h-screen bg-[#0B0F14] text-white">
+    <main className="min-h-screen overflow-x-clip bg-[#0B0F14] text-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }} />
 {/* HERO SECTION */}
 <section className="mx-auto max-w-6xl px-6 py-10">
   <div className="grid gap-10 md:grid-cols-2 md:items-start">
     {/* LEFT: Copy */}
     <div>
       
-      <div className="flex flex-wrap gap-2">
-        <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white/70">
-          AI Technical Program Management
-        </span>
-        <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white/70">
-          RAG • Agents • Evals
-        </span>
-        <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white/70">
-          PMP® Delivery Rigor
-        </span>
-      </div>
-
-      <h1 className="mt-8 text-5xl font-semibold leading-[1.10] tracking-tight md:text-6xl">
-       I lead AI & analytics projects from problem to {" "}
-        <span className="text-white/70">deployment</span>
+      <p className="text-sm tracking-wide text-cyan-200">Dallas, TX · PMP® · MS in Business Analytics</p>
+      <h1 className="mt-5 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+        Jeevan Deep Borugadda
+        <span className="mt-4 block text-2xl font-medium tracking-normal text-white/80 sm:text-3xl">AI Technical Program Manager</span>
       </h1>
-
-      <p className="mt-8 max-w-xl text-[14px] leading-[1.65] text-white/70">
-        8+ years of combined program delivery, operations, and leadership experience leading multi-workstream AI/ML, GenAI, and data-platform initiatives across engineering, data, and business teams.
+      <p className="mt-6 max-w-xl text-base leading-7 text-white/75">
+        At Saayam For All, I coordinate 35+ project managers and 500+ contributors building an AI and data platform on AWS. I help teams decide what to build first, when data is ready for training, and what needs to change before release.
       </p>
-
 
       <div className="mt-8 flex flex-wrap gap-3">
         <a
@@ -69,8 +74,8 @@ export default function HomePage() {
 
       <div className="relative mx-auto max-w-[450px]">
         <div className="portrait-wrap">
-          <img src="/headshot.png" aria-hidden="true" alt="Jeevan Deep" className="portrait-layer" />
-<img src="/headshot.png" aria-hidden="true" className="portrait-layer portrait-layer--blur" />
+          <Image src={portrait} sizes="(max-width: 500px) 90vw, 450px" preload alt={name} className="portrait-layer" />
+<Image src={portrait} sizes="(max-width: 500px) 90vw, 450px" alt="" aria-hidden="true" className="portrait-layer portrait-layer--blur" />
 
 
           <div className="portrait-fade" />
@@ -83,12 +88,20 @@ export default function HomePage() {
 </section>
 
               
+      <section id="experience" className="mx-auto max-w-6xl scroll-mt-32 px-6 pb-16">
+        <h2 className="text-2xl font-semibold">Program and product experience</h2>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          <LeadershipCard title="Saayam For All" description="Since March 2026, I’ve managed dependencies across data, engineering and AI teams using Amazon EKS and SageMaker. A 33-point audit helped me standardize how teams report risks and track corrective actions." />
+          <LeadershipCard title="Paisa Agent" description="As product manager since July 2026, I’ve mapped customer journeys for a mobile finance app, defined first-release requirements and worked with engineers to assess cost, feasibility and timing." />
+          <LeadershipCard title="TCS and Wipro" description="At TCS, I coordinated Microsoft 365 operations across 58 KPMG member firms. At Wipro, I managed sprint commitments for a 12-person team supporting Instagram and Meta Workplace." />
+        </div>
+      </section>
       {/* FLAGSHIP PROJECT */}
 <section className="mx-auto max-w-6xl px-6 pb-20 -mt-10 md:-mt-10">
   {flagship ? (
     <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-white/10 to-white/5 p-8">
       <div className="text-xs font-medium tracking-wide text-white/60">
-        Flagship Delivery
+        AI evaluation
       </div>
 
       <h2 className="mt-3 text-2xl font-semibold">{flagship.title}</h2>
@@ -118,7 +131,7 @@ export default function HomePage() {
   {spotlight ? (
     <div className="rounded-3xl border border-white/10 bg-white/5 p-8">
       <div className="text-xs font-medium tracking-wide text-white/60">
-        Spotlight Delivery
+        Retrieval and citations
       </div>
 
       <h2 className="mt-3 text-2xl font-semibold">{spotlight.title}</h2>
@@ -143,46 +156,13 @@ export default function HomePage() {
 </section>
 
 
-      {/* WHAT I DO */}
-      <section className="mx-auto max-w-6xl px-6 pb-20">
-        <div className="grid gap-6 md:grid-cols-3 text-sm">
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
-            <div className="font-semibold">
-              Translate AI into business decisions
-            </div>
-            <p className="mt-2 text-white/70">
-              Focus on delivery framing, prioritization logic, and measurable
-              outcomes.
-            </p>
-          </div>
-
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
-            <div className="font-semibold">
-              Bridge stakeholders and technical teams
-            </div>
-            <p className="mt-2 text-white/70">
-              Align expectations, risks, and rollout strategy so projects
-              actually land.
-            </p>
-          </div>
-
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
-            <div className="font-semibold">Design systems, not just models</div>
-            <p className="mt-2 text-white/70">
-              Emphasis on workflows, decision support, and adoption — not just
-              accuracy.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* OTHER WORK */}
 <section className="mx-auto max-w-6xl px-6 pb-20">
   <div className="flex items-end justify-between gap-4">
     <div>
-      <h2 className="text-2xl font-semibold">Other Work</h2>
+      <h2 className="text-2xl font-semibold">More AI and analytics projects</h2>
       <p className="mt-2 text-white/70">
-        Additional systems across agentic workflows, talent automation, and predictive decision support.
+        Explore how I tested AI workflows and used predictive models to prioritize customer outreach.
       </p>
     </div>
     <a href="/projects" className="text-sm text-white/70 hover:text-white">
@@ -204,28 +184,10 @@ export default function HomePage() {
 </section>
 
 
-      {/* CERTIFICATIONS & LEADERSHIP */}
-      <section className="mx-auto max-w-6xl px-6 pb-20">
-        <h2 className="text-2xl font-semibold">Certifications & Leadership</h2>
-        <p className="mt-2 text-white/70">
-          Beyond technical delivery, I apply structured project thinking across
-          professional and real-world coordination work.
-        </p>
-
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          <LeadershipCard
-            title="PMP® Certified"
-            description="Servant leadership minded, Business vision driven. Applies structured risk thinking, stakeholder mapping, and delivery planning principles across AI and analytics work."
-          />
-          <LeadershipCard
-            title="Multi-Workstream Delivery"
-            description="Lead multi-workstream AI/ML program delivery coordinating a 35+ member PM team and 500+ global contributors at Saayam For All; 0-to-1 AI product delivery at Paisa Agent; previously at TCS, Wipro, and Amazon."
-          />
-          <LeadershipCard
-            title="Anno Domini Band Lead"
-            description="Led a 30–40 member student band coordinating people, schedules, rehearsals, logistics, and intercollegiate competitions."
-          />
-        </div>
+      <section className="mx-auto max-w-6xl px-6 pb-16">
+        <h2 className="text-2xl font-semibold">Education and credentials</h2>
+        <p className="mt-3 leading-7 text-white/75">MS in Business Analytics, University of North Texas (2025) · Project Management Professional (PMP®), PMI</p>
+        <p className="mt-2 text-white/70">Additional training in AI security and governance, and building generative AI applications with Google Cloud Vertex AI.</p>
       </section>
 
       {/* CONTACT */}
@@ -233,7 +195,7 @@ export default function HomePage() {
   <div className="rounded-3xl border border-white/10 bg-white/5 p-10">
     <h2 className="text-2xl font-semibold">Contact</h2>
     <p className="mt-2 text-white/60">
-  Open to AI Technical Program Manager, AI Product Manager, and Analytics Delivery roles.
+  I’m based in Dallas and open to technical program management, AI product management and business analytics roles.
 </p>
 
     {/* Contact details */}
