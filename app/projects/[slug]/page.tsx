@@ -1,3 +1,4 @@
+import { name, pageMeta } from "../../../lib/seo";
 // app/projects/[slug]/page.tsx
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,10 +18,7 @@ export async function generateMetadata({
 
   if (!project) return {};
 
-  return {
-    title: `${project.title} | Jeevan Deep`,
-    description: project.subtitle,
-  };
+  return pageMeta("/projects/" + slug, project.title + " | " + name, project.subtitle);
 }
 
 export function generateStaticParams() {
